@@ -1,7 +1,7 @@
 {
   "name": "Kraftbuch",
   "short_name": "Kraftbuch",
-  "description": "Trainingstagebuch fürs Krafttraining – offline-fähig, mit Pausentimer und GitHub-Sync.",
+  "description": "Trainingsbuch für Kraft und Laufen – offline-fähig, mit Trainingsplan, Pausentimer und GitHub-Sync.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
