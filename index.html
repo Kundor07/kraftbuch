@@ -107,7 +107,7 @@ nav svg{width:24px;height:24px}
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 code{font-size:14px;background:var(--sf2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
-#act{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
+#act{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
 .acth{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) var(--gr) 8px var(--g);background:var(--sf);border-bottom:1px solid var(--ln)}
 .acth .mid{flex:1;display:flex;flex-direction:column}
 .acth input{border:0;background:none;font:700 22px var(--hd);padding:2px 0;width:100%}
@@ -136,12 +136,22 @@ code{font-size:14px;background:var(--sf2);padding:1px 5px;border-radius:5px;over
 .exf{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
 .exf small{margin-left:auto;color:var(--mut);font-size:14px}
 .addx{width:100%;margin:4px 0 12px}
-#rest{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--ink);color:var(--bg);padding:12px var(--gr) calc(12px + env(safe-area-inset-bottom,0px)) var(--g);display:flex;align-items:center;gap:8px;box-shadow:0 -6px 20px rgb(0 0 0/.25)}
-#rest .bar{position:absolute;top:0;left:0;height:5px;background:var(--ac);transition:width .25s linear}
-#rest .t{font:700 34px var(--hd);flex:1;font-variant-numeric:tabular-nums}
-#rest .t small{font:600 14px Barlow,sans-serif;opacity:.7;margin-left:8px}
-#rest button{min-height:44px;min-width:50px;padding:0 12px;border-radius:12px;background:rgb(127 127 127/.25);font-weight:700}
-#layers .layer{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.5)}
+#rest{position:fixed;left:0;right:0;top:0;z-index:50;background:var(--ink);color:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 8px) var(--gr) 12px var(--g);display:flex;align-items:center;gap:6px}
+#rest .bar{position:absolute;bottom:0;left:0;height:5px;background:var(--ac);transition:width .25s linear}
+#rest .t{flex:1;min-width:0;text-align:left;padding:0;border-radius:8px;color:inherit}
+#rest .t b{display:block;font:700 30px/1.05 var(--hd);font-variant-numeric:tabular-nums}
+#rest .t small{display:block;font:600 13px/1.3 Barlow,sans-serif;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rest .rb{min-height:44px;min-width:46px;padding:0 10px;border-radius:12px;background:rgb(127 127 127/.28);font-weight:700;text-align:center}
+#rest.over{background:var(--ok);color:light-dark(#fff,#0f1215)}
+#rest.over .bar,#rest.over .adj{display:none}
+/* Pausenleiste schiebt alles andere nach unten */
+body{padding-top:var(--rb,0px)}
+#act{top:var(--rb,0px)}
+#layers .layer{top:var(--rb,0px)}
+body.rest .top,body.rest .acth{padding-top:10px}
+#main{touch-action:pan-y;overflow-x:hidden}
+#main>.pad{will-change:auto}
+#layers .layer{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.5)}
 .sheet{background:var(--bg);width:100%;max-width:680px;max-height:92%;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
 .sh{display:flex;align-items:flex-start;gap:8px;padding:16px var(--gr) 10px var(--g);border-bottom:1px solid var(--ln)}
 .sh>div{flex:1}
@@ -173,7 +183,7 @@ code{font-size:14px;background:var(--sf2);padding:1px 5px;border-radius:5px;over
 .chart svg{display:block;overflow:visible}
 .sess{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;padding:8px 0;border-bottom:1px solid var(--ln)}
 .sess span:first-child{color:var(--mut);white-space:nowrap}
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+#toast{position:fixed;left:50%;top:calc(var(--rb,env(safe-area-inset-top,0px)) + 70px);transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgb(0 0 0/.25)}
 .prog{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden;margin-top:10px}
 .prog i{display:block;height:100%;background:var(--ok);width:0}
 @media (min-width:700px){#layers .layer{align-items:center}.sheet{border-radius:22px}}
@@ -221,7 +231,7 @@ code{font-size:14px;background:var(--sf2);padding:1px 5px;border-radius:5px;over
 .dgrid .inp{padding:0 8px}
 textarea.inp{height:auto;padding:10px 14px}
 .sheet.full{height:100%;max-height:100%;border-radius:0}
-.sheet.full .sh{align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.sheet.full .sh{align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}body.rest .sheet.full .sh{padding-top:10px}
 .zt{width:100%;border-collapse:collapse}.zt td{padding:8px 0;border-top:1px solid var(--ln)}.zt td:last-child{text-align:right}
 #toast button{margin-left:14px;color:inherit;text-decoration:underline;font-weight:700;min-height:32px}
 nav{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -247,7 +257,7 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 </nav>
 <div id="act" hidden></div>
 <div id="layers"></div>
-<div id="rest" hidden><div class="bar"></div><div class="t">0:00<small>Pause</small></div><button data-a="restAdd" data-v="-15">−15</button><button data-a="restAdd" data-v="15">+15</button><button data-a="restSkip">Weiter</button></div>
+<div id="rest" role="timer" hidden><div class="bar"></div><button class="t" data-a="resume" aria-label="Zum Workout"><b>0:00</b><small></small></button><button class="rb adj" data-a="restAdd" data-v="-15" aria-label="15 Sekunden weniger">−15</button><button class="rb adj" data-a="restAdd" data-v="15" aria-label="15 Sekunden mehr">+15</button><button class="rb" data-a="restSkip">Weiter</button></div>
 <div id="toast" hidden></div>
 
 <script>
@@ -644,6 +654,7 @@ function vMore(){const s=S.set,inst=matchMedia('(display-mode: standalone)').mat
  <div class="box"><h3>Strong-Daten importieren</h3><p>In Strong unter Einstellungen „Daten exportieren“ wählen, die CSV-Datei speichern und hier auswählen. Bereits importierte Workouts werden übersprungen.</p><div class="btns"><label class="btn pri filebtn">CSV-Datei wählen<input id="fCsv" type="file" accept=".csv,text/csv,text/plain,text/comma-separated-values"></label><label class="btn filebtn">Backup (JSON) laden<input id="fJson" type="file" accept=".json,application/json"></label></div><div id="impst"></div></div>
  <div class="box"><h3>Export</h3><p>Komplette Historie als JSON (Backup, andere Tools) oder als CSV im Strong-Format.</p><div class="btns"><button class="btn sm" data-a="expJson">JSON exportieren</button><button class="btn sm" data-a="expCsv">CSV exportieren</button></div></div>
  <div class="box"><h3>Pausentimer</h3><p>Standardpause nach jedem abgehakten Satz. Pro Übung lässt sie sich im Workout oder in der Vorlage ändern.</p><div class="chips">${[60,90,120,150,180].map(r=>`<button class="chip" data-a="defRest" data-v="${r}" aria-pressed="${s.rest===r}">${mmss(r)}</button>`).join('')}</div>
+ <h4>Außerhalb der App</h4><div class="chips" style="margin-top:4px">${[['notif','Benachrichtigung'],['media','Mediensteuerung'],['off','Aus']].map(([k,n])=>`<button class="chip" data-a="restPm" data-k="${k}" aria-pressed="${PM()===k}">${n}</button>`).join('')}</div><p style="margin:8px 0 0">${pmText()}</p>
  <button class="tog" role="switch" aria-checked="${!!s.vib}" data-a="setTog" data-k="vib"><span>Vibration</span><i></i></button><button class="tog" role="switch" aria-checked="${!!s.sound}" data-a="setTog" data-k="sound"><span>Ton</span><i></i></button><button class="tog" role="switch" aria-checked="${s.wake!==false}" data-a="setTog" data-k="wake"><span>Bildschirm im Workout anlassen</span><i></i></button><div class="btns"><button class="btn sm" data-a="testAlarm">Signal testen</button></div><p style="margin-top:10px">Mit eingeschaltetem Bildschirm kommt das Signal zuverlässig. Wechselst du kurz die App, läuft der Timer weiter und zeigt beim Zurückkommen die richtige Zeit.</p></div>
  <div class="box"><h3>Claude-Coach</h3><p>Deine Workouts liegen als lesbare Dateien in deinem privaten Repo${G.repo?` <code>${h(G.repo)}</code>`:''}. Sag im Chat z. B. „Lies meine Krafteinheiten der letzten 4 Wochen aus meinem GitHub-Repo ${h(G.repo||'kraftbuch-daten')}“. Claude liest sie direkt, ohne irgendwo eine Aktivität anzulegen.</p></div></div>`}
 
@@ -674,14 +685,45 @@ async function finish(){const a=S.active;let done=0,undone=0;for(const e of a.ex
  toast(a.editId?'Workout aktualisiert':`Gespeichert: ${setCount(w)} Sätze · ${fN(volume(w))} kg`)}
 
 /* ---------- rest timer ---------- */
-let rest=null,restI=0;
-function startRest(sec){if(!sec)return;rest={end:Date.now()+sec*1000,dur:sec};$('#rest').hidden=false;clearInterval(restI);restI=setInterval(tickRest,250);tickRest()}
-function tickRest(){if(!rest)return;const left=(rest.end-Date.now())/1000;if(left<=0){stopRest();alarm();return}const el=$('#rest');el.querySelector('.t').firstChild.textContent=mmss(Math.ceil(left));el.querySelector('.bar').style.width=Math.min(100,100*left/rest.dur)+'%'}
-function stopRest(){rest=null;clearInterval(restI);$('#rest').hidden=true}
-function alarm(){if(S.set.vib)try{navigator.vibrate&&navigator.vibrate([350,150,350,150,350])}catch(e){}if(S.set.sound)beep();toast('Pause vorbei – nächster Satz')}
+// Die Pause rechnet mit der Uhrzeit, nicht mit Ticks: Sie stimmt auch, wenn Android die App anhält oder neu startet.
+const RLS='kraftbuch.rest',PM=()=>S.set.pm||'notif';let rest=null,restI=0;
+const restSave=()=>{try{rest?localStorage.setItem(RLS,JSON.stringify(rest)):localStorage.removeItem(RLS)}catch(e){}};
+function nextSet(i){const X=S.active?S.active.ex:[],o=[...X.slice(i),...X.slice(0,i)];for(const e of o){const j=e.sets.findIndex(s=>!s.done);if(j>=0)return `Satz ${j+1}/${e.sets.length} · ${e.n}`}return 'Alle Sätze geschafft'}
+function startRest(sec,i=0){if(!sec)return;rest={end:Date.now()+sec*1000,dur:sec,lb:nextSet(i)};restShow();restOut()}
+function restShow(){const el=$('#rest');el.hidden=false;document.body.classList.add('rest');clearInterval(restI);restI=setInterval(tickRest,250);tickRest();document.documentElement.style.setProperty('--rb',el.offsetHeight+'px')}
+function tickRest(){if(!rest)return;const left=(rest.end-Date.now())/1000,el=$('#rest'),b=el.querySelector('b'),t=el.querySelector('small');
+ if(left<=0&&!rest.over){rest.over=true;restSave();if(left>-3)alarm();if(!document.hidden)swPost({t:'stop'})}
+ if(left<-900){stopRest();return}
+ el.classList.toggle('over',!!rest.over);b.textContent=rest.over?'Pause vorbei':mmss(Math.ceil(left));t.textContent=(rest.over?`seit ${mmss(-left)} · `:'')+rest.lb;
+ el.querySelector('.bar').style.width=Math.max(0,Math.min(100,100*left/rest.dur))+'%'}
+function stopRest(){rest=null;restSave();clearInterval(restI);$('#rest').hidden=true;document.body.classList.remove('rest');document.documentElement.style.removeProperty('--rb');restOut()}
+
+/* Pause außerhalb der App: Benachrichtigung (Service Worker) oder Mediensteuerung */
+const swPost=m=>{if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage(m)).catch(()=>{})};
+let med=null,medU='';
+function restOut(){restSave();const on=rest&&!rest.over,m=PM();
+ if(on&&m==='media'){medPlay();swPost({t:'stop'})}else medStop();
+ if(m!=='notif'||!on){swPost({t:'stop'});return}
+ if(!('Notification' in window))return;
+ const go=()=>{if(rest&&!rest.over&&PM()==='notif')swPost({t:'rest',end:rest.end,lb:rest.lb,vib:!!S.set.vib,sound:!!S.set.sound})};
+ if(Notification.permission==='granted')go();
+ else if(Notification.permission==='default'&&!restOut.asked){restOut.asked=true;try{Notification.requestPermission().then(p=>{if(p==='granted')go();if(tab==='more')renderAll()})}catch(e){}}}
+// Tonspur aus Stille mit Signal am Ende: Android zeigt sie mit Fortschritt an und hält die App dafür wach
+function restWav(sec){const R8=8000,n=Math.ceil((sec+1)*R8),u=new Uint8Array(44+n),v=new DataView(u.buffer),w=(o,x)=>[...x].forEach((c,i)=>u[o+i]=c.charCodeAt(0));
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R8,true);v.setUint32(28,R8,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);u.fill(128,44);
+ if(S.set.sound)[0,.28,.56].forEach((d,k)=>{const f=k===2?1320:880,o=44+Math.round((sec+d)*R8);for(let i=0;i<.22*R8&&o+i<u.length;i++)u[o+i]=128+Math.round(60*Math.sin(2*Math.PI*f*i/R8)*Math.min(1,i/160,(.22*R8-i)/160))});
+ return new Blob([u],{type:'audio/wav'})}
+function medPlay(){try{med=med||new Audio();const old=medU,left=(rest.end-Date.now())/1000;medU=URL.createObjectURL(restWav(rest.dur));med.src=medU;med.currentTime=Math.max(0,rest.dur-left);if(old)URL.revokeObjectURL(old);const p=med.play();p&&p.catch(()=>{});
+ if('mediaSession' in navigator){const M=navigator.mediaSession;M.metadata=new MediaMetadata({title:'Pause bis '+hms(rest.end),artist:rest.lb,album:'Kraftbuch',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const set=(k,f)=>{try{M.setActionHandler(k,f)}catch(e){}};set('nexttrack',()=>stopRest());set('seekforward',()=>A.restAdd({dataset:{v:15}}));set('seekbackward',()=>A.restAdd({dataset:{v:-15}}))}}catch(e){}}
+function medStop(){if(!med||!medU)return;if(rest&&rest.over)return;med.pause();med.removeAttribute('src');med.load();URL.revokeObjectURL(medU);medU='';if('mediaSession' in navigator)navigator.mediaSession.metadata=null}
+const hms=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='skip')stopRest()});
+function pmText(){const m=PM();if(m==='off')return 'Die Pause läuft weiter, ist aber nur in der App zu sehen.';if(m==='media')return 'Zeigt die Pause mit Fortschritt bei den Mediensteuerungen. Läuft am zuverlässigsten weiter, kann aber Musik aus anderen Apps anhalten.';const p='Notification' in window?Notification.permission:'denied';return p==='denied'?'Benachrichtigungen sind für Kraftbuch gesperrt. Erlaube sie in den Android-Einstellungen unter Apps.':'Zeigt die laufende Pause oben in der Android-Leiste. Deine Musik läuft weiter.'+(p==='default'?' Beim ersten Satz fragt Android nach der Erlaubnis.':'')}
+function restLoad(){try{const x=JSON.parse(localStorage.getItem(RLS)||'null');if(x&&S.active&&Date.now()-x.end<9e5){rest=x;restShow()}else restSave()}catch(e){}}
+function alarm(){if(S.set.vib)try{navigator.vibrate&&navigator.vibrate([350,150,350,150,350])}catch(e){}if(S.set.sound&&!(medU&&!med.paused))beep()}
 function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume();const t=actx.currentTime+.02;[0,.28,.56].forEach((d,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=k===2?1320:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.22);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
 document.addEventListener('pointerdown',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}},{once:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickRest();tickEl()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickRest();tickEl();if(rest&&rest.over)swPost({t:'stop'})}});
 
 /* ---------- layers ---------- */
 function layer(html,dismiss=true){const d=document.createElement('div');d.className='layer';d.innerHTML=html;d.addEventListener('click',e=>{if(dismiss&&e.target===d)closeLayer(d)});$('#layers').append(d);return d}
@@ -747,7 +789,7 @@ const A={
  cancelW:async()=>{if(await ask(S.active.editId?'Änderungen verwerfen?':'Workout abbrechen? Alle Einträge gehen verloren.',S.active.editId?'Verwerfen':'Abbrechen',true)){S.active=null;touchA();actOpen=false;stopRest();renderAll()}},
  addEx:()=>picker('Übung hinzufügen',n=>{const p=prevSets(n,S.active.editId);S.active.ex.push({n,rest:0,note:'',sets:Array.from({length:Math.max(1,Math.min(p.length||3,8))},blank)});touchA();renderAct();const b=$('.actb');if(b)b.scrollTop=b.scrollHeight}),
  tick:b=>{const i=+b.dataset.i,j=+b.dataset.j,e=S.active.ex[i],s=e.sets[j];if(s.done)s.done=false;else{const p=prevSets(e.n,S.active.editId)[j];if(p){if(s.w===''&&isNum(p.w))s.w=String(p.w);if(s.r===''&&isNum(p.r))s.r=String(p.r);if(s.rpe===''&&isNum(p.rpe))s.rpe=String(p.rpe);if(!s.s&&p.s)s.s=p.s;if(!s.d&&p.d)s.d=p.d}
-  if(s.w===''&&s.r===''&&!s.s&&!s.d){const inp=$(`input[data-f="r"][data-i="${i}"][data-j="${j}"]`);inp&&inp.focus();toast('Erst Wiederholungen eintragen');return}s.done=true;if(!S.active.editId)startRest(e.rest||S.set.rest)}touchA();renderAct()},
+  if(s.w===''&&s.r===''&&!s.s&&!s.d){const inp=$(`input[data-f="r"][data-i="${i}"][data-j="${j}"]`);inp&&inp.focus();toast('Erst Wiederholungen eintragen');return}s.done=true;if(!S.active.editId)startRest(e.rest||S.set.rest,i)}touchA();renderAct()},
  setType:b=>{const s=S.active.ex[+b.dataset.i].sets[+b.dataset.j],o=['','W','D','F'];s.t=o[(o.indexOf(s.t||'')+1)%4];touchA();renderAct();toast({'':'Normaler Satz',W:'Aufwärmsatz',D:'Dropsatz',F:'Satz bis Muskelversagen'}[s.t])},
  addSet:b=>{const e=S.active.ex[+b.dataset.i],l=e.sets[e.sets.length-1];e.sets.push(blank());touchA();renderAct()},
  delSet:b=>{const e=S.active.ex[+b.dataset.i];if(e.sets.length<=1){toast('Zum Entfernen: Übungsmenü ⋯');return}let k=e.sets.length-1;for(let j=e.sets.length-1;j>=0;j--)if(!e.sets[j].done){k=j;break}e.sets.splice(k,1);touchA();renderAct()},
@@ -759,8 +801,9 @@ const A={
  exMv:b=>{const i=+b.dataset.i,j=i+ +b.dataset.v,x=S.active.ex;if(j<0||j>=x.length)return;[x[i],x[j]]=[x[j],x[i]];touchA();closeLayer();renderAct()},
  exRm:async b=>{const i=+b.dataset.i;closeLayer();if(await ask(`„${S.active.ex[i].n}“ aus dem Workout entfernen?`,'Entfernen',true)){S.active.ex.splice(i,1);touchA();renderAct()}},
  exRest:b=>{S.active.ex[+b.dataset.i].rest=+b.dataset.v;touchA();closeLayer();renderAct()},
- restAdd:b=>{if(!rest)return;const v=+b.dataset.v;rest.end+=v*1000;rest.dur=Math.max(1,rest.dur+v);tickRest()},
+ restAdd:b=>{if(!rest)return;const v=+b.dataset.v;rest.end+=v*1000;rest.dur=Math.max(1,rest.dur+v);tickRest();restOut()},
  restSkip:()=>stopRest(),
+ restPm:b=>{S.set.pm=b.dataset.k;touch('meta/settings');if(S.set.pm==='notif'&&'Notification' in window&&Notification.permission==='default')try{Notification.requestPermission().then(()=>renderAll())}catch(e){}restOut();renderAll()},
  pkPick:b=>{const cb=pk&&pk.cb,n=b.dataset.n;closeLayer(pk&&pk.L);cb&&cb(n)},
  pkNew:()=>{const cb=pk.cb,n=addCustom(pk.q);closeLayer(pk.L);n&&cb(n)},
  close:b=>closeLayer(b.closest('.layer')),
@@ -997,8 +1040,20 @@ Object.assign(A,{
 function rSwap(i,d){const l=re.s.steps;[l[i],l[i+d]]=[l[i+d],l[i]];re.dirty=true;rEditor()}
 for(const ev of ['input','change'])document.addEventListener(ev,e=>{const t=e.target,d=t.dataset;if(re&&(d.re||d.rf))rEditIn(t,ev==='change');else if(rb&&(d.rb||d.rd))rBuildIn(t,ev==='change')});
 
+/* ---------- Wischen zwischen den Bereichen ---------- */
+{const T=['week','train','plan','hist','more'],m=$('#main'),calm=matchMedia('(prefers-reduced-motion:reduce)');let g=null;
+ const idx=()=>T.indexOf(tab==='ex'?'train':tab),to=d=>tab==='ex'&&d<0?'train':T[idx()+d];
+ const move=(x,ms)=>{const p=m.firstElementChild;if(!p)return;p.style.transition=ms?`transform ${ms}ms ease-out,opacity ${ms}ms`:'none';p.style.transform=x?`translateX(${x}px)`:'';p.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/m.clientWidth)):''};
+ m.addEventListener('touchstart',e=>{const t=e.touches[0],w=innerWidth;g=e.touches.length>1||t.clientX<20||t.clientX>w-20||e.target.closest('input,select,textarea')?null:{x:t.clientX,y:t.clientY,t:Date.now(),h:0,dx:0}},{passive:true});
+ m.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(e.touches.length>1){move(0,120);g=null;return}
+  if(!g.h){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<Math.abs(dy)*1.4){g=null;return}g.h=1}
+  if(e.cancelable)e.preventDefault();g.dx=dx;if(!calm.matches)move(to(dx<0?1:-1)?dx:dx/4,0)},{passive:false});
+ const end=ok=>{if(!g)return;const {h,dx,t}=g;g=null;if(!h)return;const n=to(dx<0?1:-1),go=ok&&n&&(Math.abs(dx)>m.clientWidth*.25||(Math.abs(dx)>40&&Date.now()-t<300));
+  if(!go){move(0,160);return}A.tab({dataset:{t:n}});if(!calm.matches){move((dx<0?1:-1)*m.clientWidth*.5,0);m.firstElementChild&&m.firstElementChild.offsetWidth;move(0,200)}};
+ m.addEventListener('touchend',()=>end(true));m.addEventListener('touchcancel',()=>end(false))}
+
 /* ---------- boot ---------- */
-load();if(S.active)actOpen=true;renderAll();sync();
+load();if(S.active)actOpen=true;renderAll();restLoad();sync();
 }
 </script>
 </body>
